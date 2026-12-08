@@ -1,12 +1,22 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `tilttek/sets` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.1-alpha - 2026-12-08
+
+### Changed
+
+- `Sets` given no clock reads Symfony's global clock, `Clock::get()`, in UTC, no longer the system's: a test that
+  freezes it with `ClockSensitiveTrait::mockTime()` freezes the completions too. `symfony/clock` is required.
+- `UtcClock` gives the time of `Clock::get()` in UTC.
+
 ## 0.3.0-alpha - 2026-11-15
 
-The next version is 0.3.0-alpha: the Symfony integration leaves the library for `tilttek/sets-bundle`.
+The Symfony integration leaves the library for `tilttek/sets-bundle`.
 
 ### Changed
 
