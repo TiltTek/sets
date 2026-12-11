@@ -11,12 +11,13 @@
 | `Progress` | An evaluation with the holder's completions, those kept and those the call recorded |
 | `Completion` | A set or tier completed once by a holder, with the version and the moment in UTC |
 | `Identifiers` | The shapes of codes, members and holders, which other packages reuse |
-| `UtcClock` | Symfony's global clock in UTC, as `Sets` reads it by default |
+| `UtcClock` | Symfony's global clock in UTC, as `Sets` reads it by default. Deprecated since 0.3.2, removed in 0.4: use `new Clock(timezone: new DateTimeZone('UTC'))` of symfony/clock |
 | `DeliveryBackoff` | How long `Sets::deliverPending()` waits before telling again a holder whose delivery failed, and from how many failures in a row each one is reported |
 | `Contract\DefinitionStore` | Where the versions of the sets are kept |
 | `Contract\CompletionStore` | Where the completions are kept |
 | `Contract\PendingDeliveries` | What a completion store adds for `Sets::deliverPending()`: the holders with undelivered completions and the failures of their delivery |
-| `Store\InMemoryDefinitionStore`, `Store\InMemoryCompletionStore` | The stores in memory; the completion store also implements `PendingDeliveries` |
+| `Contract\DeliveryClaims` | What a completion store adds so that two processes tell a completion once: the claims of the deliveries |
+| `Store\InMemoryDefinitionStore`, `Store\InMemoryCompletionStore` | The stores in memory; the completion store also implements `PendingDeliveries` and `DeliveryClaims` |
 | `Event\SetCompleted` | Dispatched once, when a holder completes a set, with its rewards |
 | `Event\TierReached` | Dispatched once, when a holder reaches a tier, with its rewards |
 | `Event\DeliveryKeepsFailing` | Dispatched when the delivery of a holder's completions failed again, from the number of failures the backoff reports |

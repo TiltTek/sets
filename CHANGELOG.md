@@ -6,6 +6,21 @@ All notable changes to `tilttek/sets` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.2-alpha - 2026-12-11
+
+### Added
+
+- `Contract\DeliveryClaims`, optional beside the completion store: `claimDelivery()` and `releaseDelivery()`. With a
+  store that implements it, `Sets` claims each completion for `Sets::CLAIM_SECONDS` (300) before it dispatches its
+  event, passes by a completion another process claimed, and gives the claim back when a handler throws: two processes
+  delivering the same completion at once — the schedule beside a `record()`, two workers — tell it once.
+  `InMemoryCompletionStore` implements it.
+
+### Deprecated
+
+- `UtcClock`, removed in 0.4: give `Sets`, or any service that takes a PSR-20 clock, symfony/clock's
+  `new Clock(timezone: new DateTimeZone('UTC'))`, the clock `Sets` already reads when given none.
+
 ## 0.3.1-alpha - 2026-12-08
 
 ### Changed

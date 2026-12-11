@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=c399eb77221341009be262810299581f2b1dcc51483acd28a39af20f7ea0fde0 -->
+<!-- phil-dev source-sha256=4cd4e4d3a1a20e6f2ce2f5b4fa55500f7ef18ca4a765df353554d9cc45195b4f -->
 # Référence
 
 | Type | Rôle |
@@ -12,12 +12,13 @@
 | `Progress` | Une évaluation avec les complétions du détenteur, celles conservées et celles que l'appel a enregistrées |
 | `Completion` | Un ensemble ou un palier complété une fois par un détenteur, avec la version et le moment en UTC |
 | `Identifiers` | Les formes des codes, des membres et des détenteurs, que d'autres paquets réutilisent |
-| `UtcClock` | L'horloge globale de Symfony en UTC, telle que `Sets` la lit par défaut |
+| `UtcClock` | L'horloge globale de Symfony en UTC, telle que `Sets` la lit par défaut. Obsolète depuis la 0.3.2, retirée en 0.4 : employer `new Clock(timezone: new DateTimeZone('UTC'))` de symfony/clock |
 | `DeliveryBackoff` | Combien de temps `Sets::deliverPending()` attend avant d'informer de nouveau un détenteur dont la remise a échoué, et à partir de combien d'échecs de suite chacun est signalé |
 | `Contract\DefinitionStore` | Où les versions des ensembles sont gardées |
 | `Contract\CompletionStore` | Où les complétions sont gardées |
 | `Contract\PendingDeliveries` | Ce qu'un stockage de complétions ajoute pour `Sets::deliverPending()` : les détenteurs qui ont des complétions non remises et les échecs de leur remise |
-| `Store\InMemoryDefinitionStore`, `Store\InMemoryCompletionStore` | Les stockages en mémoire ; le stockage de complétions implémente aussi `PendingDeliveries` |
+| `Contract\DeliveryClaims` | Ce qu'un stockage de complétions ajoute pour que deux processus annoncent une complétion une seule fois : les réservations des remises |
+| `Store\InMemoryDefinitionStore`, `Store\InMemoryCompletionStore` | Les stockages en mémoire ; le stockage de complétions implémente aussi `PendingDeliveries` et `DeliveryClaims` |
 | `Event\SetCompleted` | Réparti une seule fois, quand un détenteur complète un ensemble, avec ses récompenses |
 | `Event\TierReached` | Réparti une seule fois, quand un détenteur atteint un palier, avec ses récompenses |
 | `Event\DeliveryKeepsFailing` | Réparti quand la remise des complétions d'un détenteur a échoué de nouveau, à partir du nombre d'échecs que le recul signale |

@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=64ee6b14b8df9d3f44efd4ee46d34efe28f8d4ba3ef9fb2a55c4e9c5d3553ac3 -->
+<!-- phil-dev source-sha256=9fa476f42927140eae28ac4045fcca254602a307b63add983835199325549c26 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,23 @@ Tous les changements notables de `tilttek/sets` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.3.2-alpha - 2026-12-11
 
-La prochaine version est la 0.3.1-alpha.
+### Ajouté
+
+- `Contract\DeliveryClaims`, facultatif à côté du stockage de complétions : `claimDelivery()` et `releaseDelivery()`.
+  Avec un stockage qui l'implémente, `Sets` réserve chaque complétion pour `Sets::CLAIM_SECONDS` (300) avant d'en
+  distribuer l'événement, passe une complétion qu'un autre processus a réservée, et rend la réservation quand un
+  gestionnaire lève une exception : deux processus qui remettent la même complétion en même temps — la planification à
+  côté d'un `record()`, deux *workers* — l'annoncent une seule fois. `InMemoryCompletionStore` l'implémente.
+
+### Obsolète
+
+- `UtcClock`, retirée en 0.4 : donner à `Sets`, ou à tout service qui prend une horloge PSR-20, le
+  `new Clock(timezone: new DateTimeZone('UTC'))` de symfony/clock, l'horloge que `Sets` lit déjà quand il n'en reçoit
+  aucune.
+
+## 0.3.1-alpha - 2026-12-08
 
 ### Modifié
 
