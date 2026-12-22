@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=9fa476f42927140eae28ac4045fcca254602a307b63add983835199325549c26 -->
+<!-- phil-dev source-sha256=2d228947ccb6a1a56285d64cb3cee961bcb0a5790115ccb019c2ff95e838c954 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,13 @@
 Tous les changements notables de `tilttek/sets` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.3-alpha - 2026-12-22
+
+### Corrigé
+
+- Le délai avant de réessayer une livraison et sa réservation durent le temps prévu autour d'un changement d'heure,
+  quand l'horloge est dans un fuseau qui en a un : l'écart était d'une heure.
 
 ## 0.3.2-alpha - 2026-12-11
 
